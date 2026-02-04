@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M1 SIM DB | Professional Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --primary-dark: #000000;
+            --primary-light: #ffffff;
+            --accent-gray: #6b7280;
+            --accent-dark-gray: #374151;
+            --accent-light-gray: #d1d5db;
+            --card-bg-dark: rgba(0, 0, 0, 0.7);
+            --card-bg-light: rgba(255, 255, 255, 0.9);
+            --border-dark: rgba(255, 255, 255, 0.1);
+            --border-light: rgba(0, 0, 0, 0.1);
+        }
+        
+        .light-mode {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --card-bg: var(--card-bg-light);
+            --border-color: var(--border-light);
+            --accent-color: #1f2937;
+        }
+        
+        .dark-mode {
+            --bg-primary: #000000;
+            --bg-secondary: #0f172a;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --card-bg: var(--card-bg-dark);
+            --border-color: var(--border-dark);
+            --accent-color: #e5e7eb;
+        }
+        
+        body { 
+            background-color: var(--bg-primary);
+            font-family: 'Inter', sans-serif; 
+            color: var(--text-primary); 
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Minimal Background Animation */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.03;
+        }
+        
+        .subtle-dot {
+            position: absolute;
+            background: var(--text-primary);
+            border-radius: 50%;
+            animation: subtleFloat 15s infinite ease-in-out;
+        }
+        
+        .dot-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            opacity: 0.03;
+        }
+        
+        .dot-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+            opacity: 0.02;
+        }
+        
+        .dot-3 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 10s;
+            opacity: 0.04;
+        }
+        
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+        
+        /* Curved Card Design */
+        .curved-card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(20px);
+            border-radius: 28px; 
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color); 
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .curved-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            border-radius: 28px 28px 0 0;
+        }
+        
+        .light-mode .curved-card {
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Curved Input Field */
+        .curved-input {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-primary);
+            font-weight: 500;
+            padding-left: 20px;
+            padding-right: 20px;
+            height: 56px;
+            font-size: 16px;
+        }
+        
+        .curved-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        .light-mode .curved-input:focus {
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Curved Button */
+        .curved-button {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-radius: 20px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 56px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .curved-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .curved-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        .curved-button:hover::after {
+            transform: translateX(100%);
+        }
+        
+        .light-mode .curved-button {
+            background: #000000;
+            color: #ffffff;
+        }
+        
+        .dark-mode .curved-button {
+            background: #ffffff;
+            color: #000000;
+        }
+        
+        /* Button Loader */
+        .button-loader { 
+            width: 24px; 
+            height: 24px; 
+            border: 3px solid rgba(255, 255, 255, 0.3); 
+            border-top: 3px solid white; 
+            border-radius: 50%; 
+            animation: spin 1s linear infinite; 
+        }
+        
+        .light-mode .button-loader {
+            border: 3px solid rgba(0, 0, 0, 0.2);
+            border-top: 3px solid #000000;
+        }
+        
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+        
+        /* Elegant Loading Animation */
+        .elegant-loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 0;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .elegant-spinner {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .spinner-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-top-color: var(--text-primary);
+            border-radius: 50%;
+            animation: spinnerRotate 1.5s linear infinite;
+        }
+        
+        .spinner-ring:nth-child(2) {
+            border-top-color: var(--text-secondary);
+            animation-delay: 0.5s;
+        }
+        
+        .spinner-ring:nth-child(3) {
+            border-top-color: var(--accent-gray);
+            animation-delay: 1s;
+        }
+        
+        @keyframes spinnerRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Minimal Text Animation */
+        .text-fade {
+            animation: textFade 2s infinite ease-in-out;
+        }
+        
+        @keyframes textFade {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        /* Elegant Status Indicators */
+        .elegant-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .elegant-status:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .status-dot.active {
+            background: #10b981;
+            animation: dotPulse 2s infinite ease-in-out;
+        }
+        
+        .status-dot.secure {
+            background: var(--text-primary);
+            animation: dotPulse 2s infinite ease-in-out reverse;
+        }
+        
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        /* Floating Header */
+        .floating-header {
+            animation: floatHeader 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatHeader {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Elegant Modal */
+        .elegant-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+            animation: modalFadeIn 0.4s ease;
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 32px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            animation: modalSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .light-mode .modal-content {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .modal-close:hover {
+            transform: rotate(90deg);
+            background: var(--accent-color);
+            color: var(--bg-primary);
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Database Scanning Animation */
+        .db-scan-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 0;
+        }
+        
+        .scan-visual {
+            width: 200px;
+            height: 100px;
+            position: relative;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--text-primary), 
+                transparent
+            );
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            animation: scanMove 2s ease-in-out infinite;
+            filter: blur(1px);
+        }
+        
+        .scan-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--border-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+        
+        @keyframes scanMove {
+            0% { transform: translateX(-100%) translateY(-50%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%) translateY(-50%); opacity: 0; }
+        }
+        
+        /* Results Card Animation */
+        .result-card {
+            animation: cardSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: top center;
+        }
+        
+        @keyframes cardSlideIn {
+            0% { 
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Curved Badges */
+        .curved-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--card-bg);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+        
+        .light-mode ::-webkit-scrollbar-thumb {
+            background: #000000;
+        }
+        
+        .dark-mode ::-webkit-scrollbar-thumb {
+            background: #ffffff;
+        }
+        
+        /* Text Emphasis */
+        .text-emphasis {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        /* Section Divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--border-color), 
+                transparent
+            );
+            margin: 2rem 0;
+        }
+        
+        /* Hover Effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .light-mode .hover-lift:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="dark-mode min-h-screen py-8 px-4">
+
+    <!-- Subtle Background Animation -->
+    <div class="background-animation">
+        <div class="subtle-dot dot-1"></div>
+        <div class="subtle-dot dot-2"></div>
+        <div class="subtle-dot dot-3"></div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle fixed top-6 right-6 z-50" id="themeToggle">
+        <button class="curved-button w-12 h-12 flex items-center justify-center hover-lift">
+            <i class="fas fa-moon text-lg" id="themeIcon"></i>
+        </button>
+    </div>
+
+    <div class="max-w-3xl mx-auto relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-block relative mb-6">
+                <div class="absolute inset-0 bg-gradient-to-r from-gray-800 to-gray-900 blur-xl opacity-20 rounded-full"></div>
+                <h1 class="text-5xl md:text-6xl font-black text-emphasis relative floating-header">
+                    <span class="bg-gradient-to-r from-gray-100 to-gray-300 bg-clip-text text-transparent">M1 SIM DB</span>
+                </h1>
+            </div>
+            <p class="text-gray-400 font-medium tracking-widest text-sm uppercase mb-4">ADVANCED SIM INFORMATION PORTAL</p>
+            <div class="flex items-center justify-center gap-3">
+                <div class="elegant-status">
+                    <div class="status-dot active"></div>
+                    <span class="text-sm font-medium">Secure Connection</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Card with Curved Design -->
+        <div class="curved-card p-8 mb-10 hover-lift">
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+                <div class="flex-1 relative w-full">
+                    <div class="absolute left-5 top-1/2 transform -translate-y-1/2">
+                        <i class="fas fa-mobile-alt text-gray-400 text-xl"></i>
+                    </div>
+                    <input type="text" id="phoneInput" placeholder="Enter Mobile Number (e.g., 03001234567)" 
+                        class="curved-input w-full pl-14 pr-6 outline-none font-medium placeholder-gray-500">
+                    <div class="absolute right-5 top-1/2 transform -translate-y-1/2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        <i class="fas fa-keyboard text-gray-400"></i>
+                    </div>
+                </div>
+                <button onclick="fetchData()" id="searchBtn" 
+                    class="curved-button px-12 flex items-center justify-center gap-3 min-w-[200px] group">
+                    <i class="fas fa-search"></i>
+                    <span id="btnText" class="font-semibold">SCAN</span>
+                    <div id="btnLoader" class="button-loader hidden"></div>
+                </button>
+            </div>
+            
+            <!-- Status Indicators -->
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <div class="elegant-status group cursor-pointer">
+                    <div class="status-dot active"></div>
+                    <span class="text-xs font-semibold">STATUS</span>
+                    <span class="text-xs font-bold text-green-400 ml-1">ONLINE</span>
+                </div>
+                <div class="elegant-status group cursor-pointer">
+                    <span class="text-xs font-semibold">QUERIES</span>
+                    <span class="text-xs font-bold text-gray-300 ml-1" id="queryCounter">0</span>
+                </div>
+                <div class="elegant-status group cursor-pointer">
+                    <div class="status-dot secure"></div>
+                    <span class="text-xs font-semibold">SECURITY</span>
+                    <span class="text-xs font-bold text-blue-400 ml-1">AES-256</span>
+                </div>
+                <div class="elegant-status group cursor-pointer">
+                    <span class="text-xs font-semibold">SOURCES</span>
+                    <span class="text-xs font-bold text-purple-400 ml-1" id="apiCounter">2</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Animation -->
+        <div id="loadingUI" class="hidden">
+            <div class="curved-card p-10">
+                <div class="db-scan-container">
+                    <div class="scan-visual">
+                        <div class="scan-grid"></div>
+                        <div class="scan-line"></div>
+                    </div>
+                    <div class="elegant-loader">
+                        <div class="elegant-spinner">
+                            <div class="spinner-ring"></div>
+                            <div class="spinner-ring"></div>
+                            <div class="spinner-ring"></div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-gray-300 mb-2">Scanning Database</div>
+                            <div class="text-sm text-gray-500 text-fade">Checking multiple sources...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Area -->
+        <div id="contentArea" class="hidden">
+            <div id="captureArea" class="curved-card p-8 space-y-8">
+                <div class="text-center pb-6">
+                    <div class="flex items-center justify-center gap-4 mb-4">
+                        <div class="w-3 h-3 bg-gray-400 rounded-full"></div>
+                        <h2 class="text-2xl font-bold text-emphasis">SIM DATABASE REPORT</h2>
+                        <div class="w-3 h-3 bg-gray-400 rounded-full"></div>
+                    </div>
+                    <div class="flex items-center justify-center gap-3 mt-4">
+                        <p id="reportDate" class="text-sm text-gray-500 font-mono"></p>
+                        <span id="apiSourceBadge" class="curved-badge hidden">
+                            <i class="fas fa-database"></i>
+                            <span id="apiSourceName"></span>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="section-divider"></div>
+                
+                <div id="resultsList" class="space-y-6"></div>
+
+                <!-- Provider Section -->
+                <div class="mt-10 p-8 rounded-2xl bg-gradient-to-r from-gray-900 to-black border border-gray-800">
+                    <div class="text-center">
+                        <div class="inline-flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-black text-lg"></i>
+                            </div>
+                            <p class="text-sm font-bold text-gray-300 uppercase tracking-wider">Data Provider</p>
+                        </div>
+                        <p class="text-3xl font-black text-white mb-2">
+                            M1 HACKS
+                        </p>
+                        <div class="mt-6 flex flex-wrap items-center justify-center gap-6">
+                            <div class="text-sm text-gray-400 flex items-center gap-2">
+                                <i class="fas fa-bolt text-yellow-500"></i>
+                                <span class="font-medium">API Status: <span class="text-green-400">Active</span></span>
+                            </div>
+                            <div class="text-sm text-gray-400 flex items-center gap-2">
+                                <i class="fas fa-database text-blue-500"></i>
+                                <span class="font-medium">Records: <span class="text-cyan-400">Updated</span></span>
+                            </div>
+                            <div class="text-sm text-gray-400 flex items-center gap-2">
+                                <i class="fas fa-server text-purple-500"></i>
+                                <span class="font-medium">Sources: <span class="text-pink-400">2</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-12 flex flex-col gap-6">
+                <button onclick="takeScreenshot()" 
+                    class="w-full curved-button py-5 rounded-2xl font-bold flex items-center justify-center gap-3 hover-lift group">
+                    <i class="fas fa-camera text-lg"></i>
+                    <span>SAVE SCREENSHOT</span>
+                </button>
+                
+                <a href="https://whatsapp.com/channel/0029Vb7bRaeAYlUTWchwPV44" target="_blank" 
+                   class="w-full bg-gradient-to-r from-gray-800 to-black text-white py-5 rounded-2xl font-bold flex items-center justify-center gap-3 transition-all hover-lift border border-gray-800">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>JOIN WHATSAPP CHANNEL</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="hidden">
+            <div class="curved-card p-12 text-center">
+                <div class="relative inline-block mb-8">
+                    <div class="w-24 h-24 bg-gradient-to-r from-gray-800 to-gray-900 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-search text-3xl text-gray-400"></i>
+                    </div>
+                </div>
+                <h2 class="text-2xl font-bold text-emphasis mb-4">No Records Found</h2>
+                <p class="text-gray-500 mb-8 max-w-md mx-auto">The specified mobile number was not found in our secure database.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="retrySearch()" 
+                       class="curved-button px-8 py-4 rounded-2xl font-semibold flex items-center justify-center gap-3">
+                        <i class="fas fa-redo"></i>
+                        <span>TRY AGAIN</span>
+                    </button>
+                    
+                    <a href="https://whatsapp.com/channel/0029Vb7bRaeAYlUTWchwPV44" target="_blank" 
+                       class="curved-button px-8 py-4 rounded-2xl font-semibold flex items-center justify-center gap-3 bg-gray-800 text-white">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>JOIN CHANNEL</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Modal -->
+    <div id="whatsappModal" class="elegant-modal hidden">
+        <div class="modal-content relative">
+            <div class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </div>
+            
+            <div class="mb-8">
+                <div class="w-20 h-20 bg-gradient-to-r from-gray-800 to-black rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fab fa-whatsapp text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-emphasis mb-4">Join Our WhatsApp Channel</h3>
+                <p class="text-gray-500 text-sm mb-6">Get instant updates about SIM database alerts and exclusive offers.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <a href="https://whatsapp.com/channel/0029Vb7bRaeAYlUTWchwPV44" target="_blank" 
+                   class="block w-full curved-button py-4 rounded-2xl font-semibold flex items-center justify-center gap-3 bg-gray-800 text-white">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>JOIN CHANNEL</span>
+                </a>
+                
+                <button onclick="closeModal()" 
+                   class="block w-full curved-button py-4 rounded-2xl font-semibold bg-transparent border border-gray-800 text-gray-800">
+                    <span>MAYBE LATER</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize counters
+        let queryCount = 0;
+        const queryCounter = document.getElementById('queryCounter');
+        let hasShownPopup = false;
+
+        // Theme toggle functionality
+        function initTheme() {
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedTheme === 'light') {
+                document.body.classList.remove('dark-mode');
+                document.body.classList.add('light-mode');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                if (document.body.classList.contains('dark-mode')) {
+                    document.body.classList.remove('dark-mode');
+                    document.body.classList.add('light-mode');
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'light');
+                    showToast('Light mode activated');
+                } else {
+                    document.body.classList.remove('light-mode');
+                    document.body.classList.add('dark-mode');
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                    showToast('Dark mode activated');
+                }
+            });
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-6 right-6 z-50 px-5 py-3 rounded-xl font-semibold transform transition-all duration-300 backdrop-blur-lg`;
+            toast.style.background = document.body.classList.contains('dark-mode') ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+            toast.style.border = '1px solid var(--border-color)';
+            toast.textContent = message;
+            toast.style.transform = 'translateX(100%)';
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(0)';
+            }, 10);
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // WhatsApp Modal functions
+        function showWhatsAppPopup() {
+            if (!hasShownPopup) {
+                setTimeout(() => {
+                    document.getElementById('whatsappModal').classList.remove('hidden');
+                    hasShownPopup = true;
+                    localStorage.setItem('popupShown', 'true');
+                }, 2000);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('whatsappModal').classList.add('hidden');
+        }
+
+        // Try multiple API endpoints
+        async function tryAPIs(phoneNumber) {
+            const apis = [
+                {
+                    name: "API-1",
+                    url: `https://pak-sim-info.ftgmhacks.workers.dev/?num=${phoneNumber}`,
+                    parser: (data) => {
+                        if (data.success && data.data && data.data.data && data.data.data.length > 0) {
+                            return data.data.data;
+                        }
+                        return null;
+                    }
+                },
+                {
+                    name: "API-2",
+                    url: `https://paksimdata.ftgmhacks.workers.dev/?number=${phoneNumber}`,
+                    parser: (data) => {
+                        if (data && data.length > 0) {
+                            return data;
+                        }
+                        return null;
+                    }
+                }
+            ];
+
+            let apiSource = "";
+            let results = null;
+
+            for (const api of apis) {
+                try {
+                    document.getElementById('loadingUI').querySelector('.text-sm').textContent = 
+                        `Checking ${api.name}...`;
+                    
+                    const response = await fetch(api.url);
+                    const data = await response.json();
+                    
+                    results = api.parser(data);
+                    
+                    if (results) {
+                        apiSource = api.name;
+                        break;
+                    }
+                } catch (error) {
+                    console.log(`Error with ${api.name}:`, error);
+                    continue;
+                }
+            }
+
+            return { results, apiSource };
+        }
+
+        // Main Search Function
+        async function fetchData() {
+            const num = document.getElementById('phoneInput').value;
+            if(!num || num.length < 11) {
+                showToast("Please enter a valid 11-digit mobile number");
+                return;
+            }
+
+            // Update counter
+            queryCount++;
+            queryCounter.textContent = queryCount;
+
+            // Show loading state
+            document.getElementById('btnText').classList.add('hidden');
+            document.getElementById('btnLoader').classList.remove('hidden');
+            document.getElementById('loadingUI').classList.remove('hidden');
+            document.getElementById('contentArea').classList.add('hidden');
+            document.getElementById('errorState').classList.add('hidden');
+            document.getElementById('resultsList').innerHTML = '';
+            document.getElementById('apiSourceBadge').classList.add('hidden');
+
+            try {
+                const { results, apiSource } = await tryAPIs(num);
+
+                document.getElementById('reportDate').innerText = new Date().toLocaleString();
+
+                if (results && results.length > 0) {
+                    if (apiSource) {
+                        document.getElementById('apiSourceName').textContent = apiSource;
+                        document.getElementById('apiSourceBadge').classList.remove('hidden');
+                    }
+
+                    results.forEach((item, index) => {
+                        const card = document.createElement('div');
+                        card.className = 'result-card curved-card p-6 border border-gray-800';
+                        card.style.animationDelay = `${index * 0.15}s`;
+                        
+                        const name = item.Name || item.name || "N/A";
+                        const mobile = item.Mobile || item.mobile || num;
+                        const cnic = item.CNIC || item.cnic || item.Cnic || "N/A";
+                        const address = item.Address || item.address || "N/A";
+                        
+                        card.innerHTML = `
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <div class="text-xs text-gray-500 uppercase font-semibold">Record ${index + 1}</div>
+                                    <h3 class="text-lg font-bold text-emphasis mt-2">${name}</h3>
+                                </div>
+                                <div class="w-10 h-10 bg-gray-900 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <div class="text-xs text-gray-500 font-medium">MOBILE NUMBER</div>
+                                    <div class="font-mono font-semibold text-gray-300">${mobile}</div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="text-xs text-gray-500 font-medium">CNIC</div>
+                                    <div class="font-mono font-semibold text-gray-300">${cnic}</div>
+                                </div>
+                                <div class="col-span-2 space-y-2">
+                                    <div class="text-xs text-gray-500 font-medium">ADDRESS</div>
+                                    <div class="text-sm text-gray-400 leading-relaxed">${address}</div>
+                                </div>
+                            </div>`;
+                        document.getElementById('resultsList').appendChild(card);
+                    });
+                    
+                    document.getElementById('contentArea').classList.remove('hidden');
+                    showToast('Record found successfully!');
+                    
+                    if (queryCount === 1) {
+                        setTimeout(() => {
+                            showWhatsAppPopup();
+                        }, 1000);
+                    }
+                    
+                } else {
+                    document.getElementById('errorState').classList.remove('hidden');
+                    showToast('No records found for this number');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('errorState').classList.remove('hidden');
+                showToast('Connection error. Please try again.');
+            } finally {
+                document.getElementById('btnText').classList.remove('hidden');
+                document.getElementById('btnLoader').classList.add('hidden');
+                document.getElementById('loadingUI').classList.add('hidden');
+            }
+        }
+
+        function retrySearch() {
+            const num = document.getElementById('phoneInput').value;
+            if (num) {
+                fetchData();
+            } else {
+                document.getElementById('phoneInput').focus();
+                showToast('Please enter a number first');
+            }
+        }
+
+        function takeScreenshot() {
+            const element = document.getElementById('captureArea');
+            
+            element.style.boxShadow = '0 0 40px rgba(255, 255, 255, 0.1)';
+            element.style.transition = 'box-shadow 0.3s';
+            
+            setTimeout(() => {
+                html2canvas(element, { 
+                    backgroundColor: null,
+                    scale: 2,
+                    useCORS: true,
+                    logging: false
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `M1_SIM_DB_${Date.now()}.png`;
+                    link.href = canvas.toDataURL('image/png', 1.0);
+                    link.click();
+                    showToast('Screenshot saved!');
+                    
+                    setTimeout(() => {
+                        element.style.boxShadow = '';
+                    }, 500);
+                }).catch(err => {
+                    showToast('Failed to capture screenshot');
+                    element.style.boxShadow = '';
+                });
+            }, 300);
+        }
+        
+        // Enter key support
+        document.getElementById('phoneInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                fetchData();
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+            showToast('Welcome to M1 SIM Database');
+            
+            if (localStorage.getItem('popupShown') !== 'true') {
+                setTimeout(() => {
+                    showWhatsAppPopup();
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
